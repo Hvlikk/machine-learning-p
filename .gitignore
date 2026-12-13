@@ -1,0 +1,17 @@
+# środowisko wirtualne
+.venv/
+
+# dane i embeddingi (odtwarzane przez compute_embeddings)
+data/
+*.npz
+
+# wyniki przebiegów
+results/
+
+# pliki tymczasowe Pythona
+__pycache__/
+*.pyc
+
+# ustawienia edytora
+.vscode/
+.idea/
