@@ -1,0 +1,19 @@
+# --- Pętle AL / SSL, metryki, statystyka, wykresy ---
+numpy
+scipy
+scikit-learn
+pandas
+matplotlib
+tqdm
+
+# --- Embeddingi (zamrożone modele) ---
+# torch/torchvision instalujemy osobno z indeksu CUDA (RTX 50xx wymaga cu128+):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch
+torchvision
+timm
+transformers
+sentence-transformers
+datasets
+librosa
+soundfile

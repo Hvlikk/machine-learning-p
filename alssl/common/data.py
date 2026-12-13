@@ -27,6 +27,38 @@ def load_embeddings(name, emb_dir="data/embeddings"):
         return {k: d[k] for k in d.files}
 
 
+def preprocess(X_pool, X_other, method):
+    """Przekształcenie embeddingów (4.3). Parametry wyznaczane wyłącznie na puli."""
+    if method == "l2":
+        def f(X):
+            return X / np.linalg.norm(X, axis=1, keepdims=True).clip(1e-12)
+    elif method == "standard":
+        mean, std = X_pool.mean(0), X_pool.std(0)
+        std[std < 1e-6] = 1.0
+
+        def f(X):
+            return (X - mean) / std
+    else:
+        raise ValueError(method)
+    return f(X_pool).astype(np.float32), [f(X).astype(np.float32) for X in X_other]
+
+
+def preprocess(X_pool, X_other, method):
+    """Przekształcenie embeddingów (4.3). Parametry wyznaczane wyłącznie na puli."""
+    if method == "l2":
+        def f(X):
+            return X / np.linalg.norm(X, axis=1, keepdims=True).clip(1e-12)
+    elif method == "standard":
+        mean, std = X_pool.mean(0), X_pool.std(0)
+        std[std < 1e-6] = 1.0
+
+        def f(X):
+            return (X - mean) / std
+    else:
+        raise ValueError(method)
+    return f(X_pool).astype(np.float32), [f(X).astype(np.float32) for X in X_other]
+
+
 def make_toy():
     """Sztuczne 'embeddingi' do szybkiego testowania potoku."""
     from sklearn.datasets import make_classification

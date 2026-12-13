@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # środowisko wirtualne
 .venv/
 
@@ -16,6 +15,6 @@ __pycache__/
 # ustawienia edytora
 .vscode/
 .idea/
-=======
+
+# opis etapu
 ML_3.pdf
->>>>>>> 41fb3ca4b28fdf1a918c3770d4378b9655ff8129

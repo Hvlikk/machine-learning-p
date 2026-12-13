@@ -1,5 +1,8 @@
 numpy
 scipy
 scikit-learn
+pandas
+matplotlib
+# GPU: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 torch
 torchvision
